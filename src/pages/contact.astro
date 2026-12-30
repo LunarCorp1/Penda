@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactDetails from '../components/ContactDetails.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+  title="Contact | Penda High Schools"
+  description="Contact Penda High Schools in Dyeratu, Chikwawa, Malawi. Phone the Managing Director or Bursar, or email pendahighschools@gmail.com."
+>
+  <header class="page-header">
+    <div class="container">
+      <p class="eyebrow">Contact</p>
+      <h1>Contact Penda High Schools.</h1>
+      <p class="lead">
+        Reach the school by phone or email. Penda High Schools is in {site.contact.location}.
+      </p>
+    </div>
+  </header>
+
+  <section class="section" aria-label="Contact details">
+    <div class="container">
+      <ContactDetails />
+    </div>
+  </section>
+
+  <CtaBand
+    title="Have an admissions question?"
+    text="Use the admissions page to prepare an enquiry, or call the Managing Director directly."
+  />
+</BaseLayout>

@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Photo from '../../components/Photo.astro';
+import { updates } from '../../data/updates';
+
+export function getStaticPaths() {
+  return updates.map((update) => ({
+    params: { slug: update.slug },
+    props: { update },
+  }));
+}
+
+const { update } = Astro.props;
+---
+
+<BaseLayout
+  title={`${update.title} | School Updates | Penda High Schools`}
+  description={update.excerpt}
+  type="article"
+>
+  <article class="section">
+    <div class="container">
+      <div class="article">
+        <a class="text-link article__back" href="/updates/">
+          <span aria-hidden="true">←</span> All school updates
+        </a>
+
+        <div class="article__meta">
+          <span class="tag">{update.category}</span>
+          {update.isSample ? <span class="tag tag--sample">Sample placeholder</span> : null}
+          {
+            update.date ? (
+              <span class="article__date">{update.date}</span>
+            ) : (
+              <span class="article__date">Date not yet set</span>
+            )
+          }
+        </div>
+
+        <h1>{update.title}</h1>
+        <p class="article__lead">{update.excerpt}</p>
+
+        {
+          update.isSample ? (
+            <div class="note-box note-box--sample" style="margin-top: 0; margin-bottom: 2rem;">
+              <p>
+                <strong>Sample content:</strong> This article is a placeholder that shows how a
+                school update appears. It is not a confirmed announcement from Penda High Schools.
+              </p>
+            </div>
+          ) : null
+        }
+
+        <div class="article__image">
+          <Photo
+            src={update.image.src}
+            alt={update.image.alt}
+            label={update.title}
+            ratio="16/9"
+            width={1200}
+            height={675}
+          />
+        </div>
+
+        <div class="article__body">
+          {update.body.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+
+        <div class="article__foot">
+          <a class="text-link" href="/updates/">
+            <span aria-hidden="true">←</span> Back to School Updates
+          </a>
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import UpdateCard from '../../components/UpdateCard.astro';
+import { updates } from '../../data/updates';
+
+const hasSamples = updates.some((update) => update.isSample);
+---
+
+<BaseLayout
+  title="School Updates | Penda High Schools"
+  description="News, events, announcements and academic updates from Penda High Schools in Dyeratu, Chikwawa, Malawi."
+>
+  <header class="page-header">
+    <div class="container">
+      <p class="eyebrow">School Updates</p>
+      <h1>News, events and announcements.</h1>
+      <p class="lead">
+        Updates from Penda High Schools: news, school events, announcements and academic
+        information. Confirmed announcements will appear here with their date.
+      </p>
+    </div>
+  </header>
+
+  <section class="section" aria-label="School updates">
+    <div class="container">
+      {
+        hasSamples ? (
+          <div class="note-box note-box--sample" style="margin-top: 0; margin-bottom: 2.5rem;">
+            <p>
+              <strong>Sample content:</strong> The updates below are placeholders that show the
+              layout of this page. They are not confirmed announcements from Penda High Schools.
+              Real updates from the school will replace them and will show their date.
+            </p>
+          </div>
+        ) : null
+      }
+
+      <div class="updates-grid">
+        {updates.map((update) => <UpdateCard update={update} headingLevel="h2" />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,27 @@
+---
+import Photo from './Photo.astro';
+import type { Update } from '../data/updates';
+
+interface Props {
+  update: Update;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { update, headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
+---
+
+<article class="update-card">
+  <a class="update-card__link" href={`/updates/${update.slug}/`}>
+    <Photo src={update.image.src} alt={update.image.alt} ratio="3/2" width={1200} height={800} label={update.title} />
+    <div class="update-card__body">
+      <p class="update-card__meta">
+        <span class="tag">{update.category}</span>
+        {update.isSample ? <span class="tag tag--sample">Sample placeholder</span> : null}
+      </p>
+      <Heading class="update-card__title">{update.title}</Heading>
+      <p class="update-card__excerpt">{update.excerpt}</p>
+      <span class="update-card__more" aria-hidden="true">Read update →</span>
+    </div>
+  </a>
+</article>

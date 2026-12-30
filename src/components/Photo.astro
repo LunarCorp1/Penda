@@ -1,0 +1,65 @@
+---
+/**
+ * Photo renders a real photograph from public/images when the file exists at
+ * build time. When the file is missing it renders a clearly labelled
+ * placeholder box instead of a broken image.
+ *
+ * The school photographs were not supplied with the repository. Drop the real
+ * files into public/images/ using the paths passed to this component, then
+ * rebuild the site. Update the alt text to describe the real photograph.
+ */
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+
+interface Props {
+  src: string;
+  alt: string;
+  width?: number;
+  height?: number;
+  /** CSS aspect-ratio for the frame, for example "4/5" or "16/9". */
+  ratio?: string;
+  /** Short label shown on the placeholder box. Defaults to the alt text. */
+  label?: string;
+  class?: string;
+  loading?: 'lazy' | 'eager';
+  fetchpriority?: 'high' | 'low' | 'auto';
+}
+
+const {
+  src,
+  alt,
+  width = 1200,
+  height = 900,
+  ratio = '4/3',
+  label,
+  class: className,
+  loading = 'lazy',
+  fetchpriority = 'auto',
+} = Astro.props;
+
+const filePath = path.join(process.cwd(), 'public', src.replace(/^\/+/, ''));
+const hasImage = existsSync(filePath);
+---
+
+<div class:list={['photo', className]} style={`--ratio: ${ratio};`}>
+  {
+    hasImage ? (
+      <img
+        class="photo__img"
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        loading={loading}
+        decoding="async"
+        fetchpriority={fetchpriority}
+      />
+    ) : (
+      <div class="photo__placeholder" role="img" aria-label={alt}>
+        <span class="photo__tag">Photograph to be added</span>
+        <span class="photo__name">{label ?? alt}</span>
+        <code class="photo__path">public{src}</code>
+      </div>
+    )
+  }
+</div>

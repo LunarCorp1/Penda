@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Photo from '../components/Photo.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { levels, academicsNote } from '../data/academics';
+---
+
+<BaseLayout
+  title="Academics | Penda High Schools"
+  description="Academics at Penda High Schools: day care and nursery, primary education, secondary education, and Form 1 to Form 4 in Dyeratu, Chikwawa, Malawi."
+>
+  <header class="page-header">
+    <div class="container">
+      <p class="eyebrow">Academics</p>
+      <h1>Day care to Form&nbsp;4, in one school.</h1>
+      <p class="lead">
+        Penda High Schools offers four connected stages of education. Each stage prepares
+        learners for the next, from the first years of play and discovery to the national
+        examinations of secondary school.
+      </p>
+    </div>
+  </header>
+
+  <section class="section" aria-label="Education levels at Penda High Schools">
+    <div class="container">
+      <ol class="programmes">
+        {
+          levels.map((level, index) => (
+            <li class="programme" id={level.id}>
+              <span class="programme__num" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <div class="programme__body">
+                <h2>{level.title}</h2>
+                <p class="programme__summary">{level.summary}</p>
+                {level.paragraphs.map((paragraph) => (
+                  <p>{paragraph}</p>
+                ))}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="note-box">
+        <p>
+          <strong>A note on details:</strong> {academicsNote}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--cream section--line" aria-labelledby="progression-title">
+    <div class="container split">
+      <div class="split__media">
+        <Photo
+          src="/images/academics.jpg"
+          alt="A lesson at Penda High Schools"
+          label="Learning at Penda High Schools"
+          ratio="4/5"
+          width={1200}
+          height={1500}
+        />
+      </div>
+      <div class="split__body">
+        <p class="eyebrow">Progression</p>
+        <h2 id="progression-title">From early years to final examinations.</h2>
+        <p>
+          A learner can join Penda High Schools at day care or nursery and stay with the school
+          through primary education and secondary education to Form 4.
+        </p>
+        <p>
+          At the end of secondary school, students sit national examinations. Penda High
+          Schools reports its Form 2 JCE pass rate and its MSCE pass rate at Form 4.
+        </p>
+        <a class="text-link" href="/results/">See school-reported results <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Questions about a class or level?"
+    text="Contact the school office to confirm current information about the class you need, including subjects, fees and requirements."
+  />
+</BaseLayout>

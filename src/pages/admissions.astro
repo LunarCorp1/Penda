@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AdmissionsForm from '../components/AdmissionsForm.astro';
+import { site, telHref, mailtoHref } from '../data/site';
+---
+
+<BaseLayout
+  title="Admissions | Penda High Schools"
+  description="Admissions enquiries for Penda High Schools in Dyeratu, Chikwawa, Malawi. Contact the school about day care, nursery, primary education and Form 1 to Form 4."
+>
+  <header class="page-header">
+    <div class="container">
+      <p class="eyebrow">Admissions</p>
+      <h1>Admissions enquiries.</h1>
+      <p class="lead">
+        Enrolling your child at Penda High Schools starts with a conversation. Call or email the
+        school, or use the enquiry form to check your details and prepare a message.
+      </p>
+    </div>
+  </header>
+
+  <section class="section" aria-label="Admissions enquiry">
+    <div class="container admissions-grid">
+      <aside class="admissions-aside">
+        <p class="eyebrow">Speak to the school</p>
+        <h2>The school office is ready to help.</h2>
+        <p>
+          Contact the Managing Director or the Bursar about joining day care, nursery, primary
+          education or secondary education in Forms 1 to 4.
+        </p>
+
+        <div class="contact-stack">
+          <div class="contact-block">
+            <p class="contact-block__label">Managing Director</p>
+            <ul class="contact-links">
+              {
+                site.contact.managingDirector.map((phone) => (
+                  <li>
+                    <a href={telHref(phone)}>{phone}</a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div class="contact-block">
+            <p class="contact-block__label">Bursar</p>
+            <ul class="contact-links">
+              {
+                site.contact.bursar.map((phone) => (
+                  <li>
+                    <a href={telHref(phone)}>{phone}</a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div class="contact-block">
+            <p class="contact-block__label">Email</p>
+            <ul class="contact-links">
+              <li>
+                <a href={mailtoHref('Admissions enquiry')}>{site.email}</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="contact-block">
+            <p class="contact-block__label">Location</p>
+            <p class="contact-block__value">Dyeratu, Chikwawa, Malawi</p>
+          </div>
+        </div>
+
+        <ol class="demo-steps">
+          <li>Call or email the school to speak with the school office.</li>
+          <li>Use the form to check your details and prepare your enquiry.</li>
+          <li>Open the prepared email, or call the school directly.</li>
+        </ol>
+      </aside>
+
+      <div>
+        <AdmissionsForm />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

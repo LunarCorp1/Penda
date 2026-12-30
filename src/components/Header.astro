@@ -1,0 +1,140 @@
+---
+import Logo from './Logo.astro';
+import { site, telHref, mailtoHref } from '../data/site';
+
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isActive = (href: string) =>
+  href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`);
+
+const primaryPhone = site.contact.managingDirector[0];
+---
+
+<div class="topbar">
+  <div class="container topbar__inner">
+    <p>{site.location}</p>
+    <div class="topbar__links">
+      <a href={telHref(primaryPhone)}>{primaryPhone}</a>
+      <span class="topbar__sep" aria-hidden="true">·</span>
+      <a href={mailtoHref()}>{site.email}</a>
+    </div>
+  </div>
+</div>
+
+<header class="site-header" id="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="/" aria-label="Penda High Schools — home">
+      <Logo />
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      <ul class="nav__list">
+        {
+          site.nav.map((item) => (
+            <li>
+              <a
+                class:list={['nav__link', { 'is-active': isActive(item.href) }]}
+                href={item.href}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="btn btn--primary btn--sm" href="/admissions/">Admissions</a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Open menu"
+      >
+        <span class="menu-toggle__bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav class="container mobile-menu__inner" aria-label="Mobile">
+      <ul class="mobile-menu__list">
+        {
+          site.nav.map((item) => (
+            <li>
+              <a
+                class:list={{ 'is-active': isActive(item.href) }}
+                href={item.href}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="mobile-menu__footer">
+        <a class="btn btn--primary" href="/admissions/">Admissions enquiries</a>
+        <div class="mobile-menu__contact">
+          <span>Managing Director: <a href={telHref(primaryPhone)}>{primaryPhone}</a></span>
+          <span>Email: <a href={mailtoHref()}>{site.email}</a></span>
+          <span>{site.location}</span>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const header = document.getElementById('site-header');
+
+  if (toggle && menu && header) {
+    const desktop = window.matchMedia('(min-width: 961px)');
+
+    const setOpen = (open: boolean, returnFocus = false) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      menu.hidden = !open;
+      header.classList.toggle('is-open', open);
+      document.body.classList.toggle('menu-open', open);
+      if (open) {
+        menu.querySelector<HTMLElement>('a')?.focus();
+      } else if (returnFocus) {
+        toggle.focus();
+      }
+    };
+
+    toggle.addEventListener('click', () => {
+      const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+      setOpen(!isOpen);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false, true);
+      }
+    });
+
+    menu.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement | null;
+      if (target?.closest('a')) {
+        setOpen(false);
+      }
+    });
+
+    desktop.addEventListener('change', (event) => {
+      if (event.matches) {
+        setOpen(false);
+      }
+    });
+  }
+</script>

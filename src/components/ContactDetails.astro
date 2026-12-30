@@ -1,0 +1,48 @@
+---
+import { site, telHref, mailtoHref, mapsUrl } from '../data/site';
+---
+
+<div class="contact-grid">
+  <div class="contact-block">
+    <p class="contact-block__label">Location</p>
+    <p class="contact-block__value">Dyeratu, Chikwawa,<br />Malawi</p>
+    <a class="text-link" href={mapsUrl} target="_blank" rel="noopener noreferrer">
+      View on Google Maps <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+
+  <div class="contact-block">
+    <p class="contact-block__label">Managing Director</p>
+    <ul class="contact-links">
+      {
+        site.contact.managingDirector.map((phone) => (
+          <li>
+            <a href={telHref(phone)}>{phone}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div class="contact-block">
+    <p class="contact-block__label">Bursar</p>
+    <ul class="contact-links">
+      {
+        site.contact.bursar.map((phone) => (
+          <li>
+            <a href={telHref(phone)}>{phone}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div class="contact-block">
+    <p class="contact-block__label">Email</p>
+    <ul class="contact-links">
+      <li>
+        <a href={mailtoHref()}>{site.email}</a>
+      </li>
+    </ul>
+  </div>
+</div>

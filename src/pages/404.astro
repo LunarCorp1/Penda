@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page not found | Penda High Schools"
+  description="The page you were looking for could not be found on the Penda High Schools website."
+  noindex
+>
+  <section class="not-found">
+    <div class="container">
+      <p class="eyebrow">Page not found</p>
+      <h1>We could not find that page.</h1>
+      <p class="lead">
+        The page may have moved or the address may be wrong. Go back to the home page, or use
+        the links below.
+      </p>
+      <div class="hero__actions" style="margin-top: 0;">
+        <a class="btn btn--primary" href="/">Go to the home page</a>
+        <a class="btn btn--outline" href="/contact/">Contact the school</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

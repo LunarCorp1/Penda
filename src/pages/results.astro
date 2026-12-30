@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { results, resultsNote, resultsYearNote } from '../data/results';
+---
+
+<BaseLayout
+  title="Results | Penda High Schools"
+  description="School-reported results for Penda High Schools in Dyeratu, Chikwawa: Form 2 JCE pass rate of 88% and MSCE pass rate of 76%, as reported by the school."
+>
+  <header class="page-header">
+    <div class="container">
+      <p class="eyebrow">Results</p>
+      <h1>Results reported by the school.</h1>
+      <p class="lead">
+        Penda High Schools reports pass rates for Form 2 JCE and for the MSCE at Form 4. The
+        figures below are shared by the school.
+      </p>
+    </div>
+  </header>
+
+  <section class="section" aria-label="School-reported results">
+    <div class="container">
+      <ul class="results-list">
+        {
+          results.map((result) => (
+            <li class="result-card">
+              <p class="result-card__value">{result.value}</p>
+              <p class="result-card__label">{result.label} pass rate</p>
+              <p class="result-card__detail">{result.detail}</p>
+              <p class="result-card__year">
+                {result.year ? `Academic year: ${result.year}` : resultsYearNote}
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="note-box">
+        <p>
+          <strong>About these figures:</strong> {resultsNote}
+        </p>
+        <p>
+          The school can update these figures at any time. The academic year for each figure will
+          be shown when the school supplies it.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Questions about results or admissions?"
+    text="Call or email the school for more information about results, classes and joining Penda High Schools."
+  />
+</BaseLayout>

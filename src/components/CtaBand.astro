@@ -1,0 +1,29 @@
+---
+import { site, telHref } from '../data/site';
+
+interface Props {
+  title?: string;
+  text?: string;
+}
+
+const {
+  title = 'Considering Penda for your child?',
+  text = 'Talk to us about joining day care, nursery, primary or secondary. Call the school or send an admissions enquiry.',
+} = Astro.props;
+
+const phone = site.contact.managingDirector[0];
+---
+
+<section class="cta-band" aria-labelledby="cta-title">
+  <div class="container cta-band__inner">
+    <div class="cta-band__copy">
+      <p class="eyebrow">Admissions</p>
+      <h2 id="cta-title">{title}</h2>
+      <p>{text}</p>
+    </div>
+    <div class="cta-band__actions">
+      <a class="btn btn--primary" href="/admissions/">Start an enquiry <span aria-hidden="true">→</span></a>
+      <a class="btn btn--outline" href={telHref(phone)}>Call {phone}</a>
+    </div>
+  </div>
+</section>

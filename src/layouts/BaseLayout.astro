@@ -1,0 +1,85 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/newsreader';
+import '@fontsource-variable/newsreader/wght-italic.css';
+import '../styles/global.css';
+
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** og:type value, for example "website" or "article". */
+  type?: 'website' | 'article';
+  noindex?: boolean;
+}
+
+const { title, description, type = 'website', noindex = false } = Astro.props;
+
+const siteUrl = (import.meta.env.PUBLIC_SITE_URL ?? '').replace(/\/+$/, '');
+const canonical = siteUrl ? new URL(Astro.url.pathname, siteUrl).href : undefined;
+
+// Open Graph image: uses public/images/og.jpg when the school supplies one.
+const ogImageFile = path.join(process.cwd(), 'public', 'images', 'og.jpg');
+const ogImage =
+  siteUrl && existsSync(ogImageFile) ? `${siteUrl}/images/og.jpg` : undefined;
+
+// Structured data uses only confirmed details from the project brief.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'EducationalOrganization',
+  name: site.name,
+  description: site.description,
+  email: site.email,
+  telephone: site.contact.managingDirector[0],
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Dyeratu',
+    addressRegion: 'Chikwawa',
+    addressCountry: 'MW',
+  },
+  ...(canonical ? { url: canonical } : {}),
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : null}
+    {canonical ? <link rel="canonical" href={canonical} /> : null}
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#6A1E2D" />
+
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_MW" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical ? <meta property="og:url" content={canonical} /> : null}
+    {ogImage ? <meta property="og:image" content={ogImage} /> : null}
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {ogImage ? <meta name="twitter:image" content={ogImage} /> : null}
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

@@ -1,0 +1,292 @@
+---
+import { site, telHref } from '../data/site';
+
+const phone = site.contact.managingDirector[0];
+---
+
+<div class="form-card">
+  <h2 class="form-card__title" id="form-title">Admissions enquiry form</h2>
+  <p class="form-card__intro">
+    Tell us who you are and which class your child is joining. All fields are required except
+    email and message.
+  </p>
+
+  <div class="form-note" id="form-note">
+    <p>
+      <strong>Demonstration form — not connected to a server.</strong> This form checks your
+      details in the browser. It does not send your enquiry to the school. After the form
+      checks your details, use the button to open a ready-made email in your email app, or
+      call the school.
+    </p>
+  </div>
+
+  <noscript>
+    <div class="form-error-summary">
+      JavaScript is turned off. This demonstration form cannot check or send your details.
+      Please call
+      <a href={telHref(phone)}>{phone}</a> or email
+      <a href={`mailto:${site.email}`}>{site.email}</a>.
+    </div>
+  </noscript>
+
+  <div class="form-error-summary" id="form-error-summary" role="alert" hidden></div>
+
+  <div
+    class="form-result"
+    id="form-result"
+    role="status"
+    aria-live="polite"
+    tabindex="-1"
+    hidden
+  >
+    <h3>Your details are valid</h3>
+    <p>
+      <strong>Nothing has been sent yet.</strong> This form is a demonstration and did not send
+      your enquiry to the school. To contact the school now, open the prepared email in your
+      email app, or call the numbers below.
+    </p>
+    <div class="form-result__actions">
+      <a class="btn btn--primary btn--sm" id="result-mailto" href={`mailto:${site.email}`}>
+        Open prepared email
+      </a>
+      <a class="btn btn--outline btn--sm" href={telHref(phone)}>Call {phone}</a>
+    </div>
+  </div>
+
+  <form
+    id="admissions-form"
+    class="admissions-form"
+    novalidate
+    data-email={site.email}
+    aria-labelledby="form-title"
+    aria-describedby="form-note"
+  >
+    <div class="form-grid">
+      <div class="field">
+        <label for="parent-name">Parent or guardian name <span class="req" aria-hidden="true">*</span></label>
+        <input
+          id="parent-name"
+          name="parent-name"
+          type="text"
+          autocomplete="name"
+          required
+          aria-required="true"
+          aria-describedby="parent-name-error"
+          data-validate
+        />
+        <p class="field__error" id="parent-name-error" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="phone">Phone number <span class="req" aria-hidden="true">*</span></label>
+        <input
+          id="phone"
+          name="phone"
+          type="tel"
+          autocomplete="tel"
+          inputmode="tel"
+          placeholder="+265 993 85 66 11"
+          required
+          aria-required="true"
+          aria-describedby="phone-error"
+          data-validate
+        />
+        <p class="field__error" id="phone-error" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="email">
+          Email address <span class="optional">(optional)</span>
+        </label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          aria-describedby="email-error"
+          data-validate
+        />
+        <p class="field__error" id="email-error" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="student-name">Student name <span class="req" aria-hidden="true">*</span></label>
+        <input
+          id="student-name"
+          name="student-name"
+          type="text"
+          autocomplete="off"
+          required
+          aria-required="true"
+          aria-describedby="student-name-error"
+          data-validate
+        />
+        <p class="field__error" id="student-name-error" hidden></p>
+      </div>
+
+      <div class="field field--full">
+        <label for="level">Desired class or level <span class="req" aria-hidden="true">*</span></label>
+        <select id="level" name="level" required aria-required="true" aria-describedby="level-error" data-validate>
+          <option value="">Select a level</option>
+          <option value="Day care">Day care</option>
+          <option value="Nursery">Nursery</option>
+          <option value="Primary education">Primary education</option>
+          <option value="Form 1">Form 1</option>
+          <option value="Form 2">Form 2</option>
+          <option value="Form 3">Form 3</option>
+          <option value="Form 4">Form 4</option>
+          <option value="Not sure yet">Not sure yet</option>
+        </select>
+        <p class="field__error" id="level-error" hidden></p>
+      </div>
+
+      <div class="field field--full">
+        <label for="message">
+          Message <span class="optional">(optional)</span>
+        </label>
+        <textarea
+          id="message"
+          name="message"
+          rows="5"
+          aria-describedby="message-error"
+          data-validate
+        ></textarea>
+        <p class="field__error" id="message-error" hidden></p>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn btn--primary" type="submit">Check my enquiry</button>
+      <p class="form-hint">This button checks your details. It does not send them.</p>
+    </div>
+  </form>
+</div>
+
+<script>
+  const form = document.getElementById('admissions-form') as HTMLFormElement | null;
+
+  if (form) {
+    const result = document.getElementById('form-result');
+    const resultMailto = document.getElementById('result-mailto') as HTMLAnchorElement | null;
+    const summary = document.getElementById('form-error-summary');
+    const schoolEmail = form.dataset.email ?? '';
+    const fields = Array.from(
+      form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('[data-validate]'),
+    );
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const rules: Record<string, (value: string) => string> = {
+      'parent-name': (value) =>
+        value.trim().length >= 2 ? '' : 'Enter the parent or guardian’s name.',
+      phone: (value) => {
+        const digits = value.replace(/\D/g, '');
+        return digits.length >= 9 && digits.length <= 15
+          ? ''
+          : 'Enter a phone number with 9 to 15 digits, for example +265 993 85 66 11.';
+      },
+      email: (value) => {
+        const text = value.trim();
+        if (!text) return '';
+        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(text)
+          ? ''
+          : 'Enter a valid email address, or leave this field empty.';
+      },
+      'student-name': (value) => (value.trim().length >= 2 ? '' : 'Enter the student’s name.'),
+      level: (value) => (value ? '' : 'Choose the desired class or level.'),
+      message: () => '',
+    };
+
+    const setError = (field: HTMLElement, message: string) => {
+      const errorEl = document.getElementById(`${field.id}-error`);
+      if (message) {
+        field.setAttribute('aria-invalid', 'true');
+        if (errorEl) {
+          errorEl.textContent = message;
+          errorEl.hidden = false;
+        }
+      } else {
+        field.removeAttribute('aria-invalid');
+        if (errorEl) {
+          errorEl.textContent = '';
+          errorEl.hidden = true;
+        }
+      }
+    };
+
+    const validateField = (field: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement) => {
+      const rule = rules[field.name];
+      const message = rule ? rule(field.value) : '';
+      setError(field, message);
+      return message === '';
+    };
+
+    fields.forEach((field) => {
+      field.addEventListener('blur', () => {
+        if (field.value.trim() !== '' || field.getAttribute('aria-invalid') === 'true') {
+          validateField(field);
+        }
+      });
+      const revalidate = () => {
+        if (field.getAttribute('aria-invalid') === 'true') validateField(field);
+      };
+      field.addEventListener('input', revalidate);
+      field.addEventListener('change', revalidate);
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      let firstInvalid: HTMLElement | null = null;
+      let invalidCount = 0;
+
+      for (const field of fields) {
+        if (!validateField(field)) {
+          invalidCount += 1;
+          if (!firstInvalid) firstInvalid = field;
+        }
+      }
+
+      if (result) result.hidden = true;
+
+      if (invalidCount > 0) {
+        if (summary) {
+          summary.textContent = `Please check ${invalidCount} ${invalidCount === 1 ? 'field' : 'fields'} below before continuing.`;
+          summary.hidden = false;
+        }
+        firstInvalid?.focus();
+        return;
+      }
+
+      if (summary) {
+        summary.textContent = '';
+        summary.hidden = true;
+      }
+
+      const data = new FormData(form);
+      const get = (key: string) => String(data.get(key) ?? '').trim();
+
+      const lines = [
+        `Parent or guardian: ${get('parent-name')}`,
+        `Phone: ${get('phone')}`,
+        `Email: ${get('email') || '(not provided)'}`,
+        `Student: ${get('student-name')}`,
+        `Desired class or level: ${get('level')}`,
+        `Message: ${get('message') || '(none)'}`,
+      ];
+
+      const subject = `Admissions enquiry: ${get('student-name')}`;
+      if (resultMailto) {
+        resultMailto.href = `mailto:${schoolEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+      }
+
+      if (result) {
+        result.hidden = false;
+        result.focus();
+        result.scrollIntoView({
+          block: 'nearest',
+          behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        });
+      }
+    });
+  }
+</script>

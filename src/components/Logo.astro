@@ -1,0 +1,47 @@
+---
+/**
+ * Logo shows the official Penda logo from public/images/logo.(svg|png|webp)
+ * when it exists at build time.
+ *
+ * The official logo was not supplied with the repository. Until it is added,
+ * a typographic wordmark is shown instead. Drop the official file into
+ * public/images/ and rebuild to switch to it.
+ */
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+
+interface Props {
+  variant?: 'dark' | 'light';
+}
+
+const { variant = 'dark' } = Astro.props;
+
+const imagesDir = path.join(process.cwd(), 'public', 'images');
+const candidates = ['logo.svg', 'logo.png', 'logo.webp'];
+const logoFile = candidates.find((name) => existsSync(path.join(imagesDir, name)));
+const logoSrc = logoFile ? `/images/${logoFile}` : null;
+---
+
+{
+  logoSrc ? (
+    <img
+      class:list={['logo-img', `logo-img--${variant}`]}
+      src={logoSrc}
+      alt="Penda High Schools"
+      width="180"
+      height="56"
+      loading="eager"
+      decoding="async"
+    />
+  ) : (
+    <span class:list={['wordmark', `wordmark--${variant}`]}>
+      <span class="wordmark__mark" aria-hidden="true">
+        P
+      </span>
+      <span class="wordmark__text">
+        <span class="wordmark__name">Penda</span>
+        <span class="wordmark__sub">High Schools</span>
+      </span>
+    </span>
+  )
+}

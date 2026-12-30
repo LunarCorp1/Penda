@@ -1,0 +1,73 @@
+---
+import Logo from './Logo.astro';
+import { site, telHref, mailtoHref } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <a class="brand" href="/" aria-label="Penda High Schools — home">
+          <Logo variant="light" />
+        </a>
+        <p>{site.description}</p>
+      </div>
+
+      <div>
+        <h2>Explore</h2>
+        <ul class="footer-nav">
+          {
+            site.nav.map((item) => (
+              <li>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))
+          }
+          <li>
+            <a href="/admissions/">Admissions</a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h2>Contact</h2>
+        <ul class="footer-contact">
+          <li>
+            <span class="footer-contact__role">Location</span>
+            {site.contact.location}
+          </li>
+          <li>
+            <span class="footer-contact__role">Managing Director</span>
+            <span class="footer-contact__links">
+              {
+                site.contact.managingDirector.map((phone, index) => (
+                  <>
+                    {index > 0 ? <span aria-hidden="true">·</span> : null}
+                    <a href={telHref(phone)}>{phone}</a>
+                  </>
+                ))
+              }
+            </span>
+          </li>
+          <li>
+            <span class="footer-contact__role">Bursar</span>
+            <span class="footer-contact__links">
+              {site.contact.bursar.map((phone) => <a href={telHref(phone)}>{phone}</a>)}
+            </span>
+          </li>
+          <li>
+            <span class="footer-contact__role">Email</span>
+            <a href={mailtoHref()}>{site.email}</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <p>© {year} Penda High Schools. All rights reserved.</p>
+      <p>{site.location}</p>
+    </div>
+  </div>
+</footer>
