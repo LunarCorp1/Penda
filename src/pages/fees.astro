@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { feeGroups, feesNote } from '../data/fees';
+---
+
+<BaseLayout
+  title="Fees | Penda High Schools"
+  description="Fee structure for Penda High Schools in Dyeratu, Chikwawa, Malawi: registration, fees for day scholars and boarders, uniform and logo, from day care and nursery to secondary."
+>
+  <header class="page-header">
+    <div class="container page-header__inner">
+      <div class="page-header__title">
+        <p class="eyebrow">Fees</p>
+        <h1>Fees structure.</h1>
+      </div>
+      <p class="lead">
+        What families pay at Penda High Schools, from day care and nursery through primary to
+        secondary. The amounts below come from the new fees structure shared by the school.
+      </p>
+    </div>
+  </header>
+
+  <section class="section" aria-labelledby="fees-title">
+    <div class="container">
+      <h2 class="fees-title" id="fees-title">Fees for each class.</h2>
+
+      <ol class="fees-list">
+        {
+          feeGroups.map((group, index) => (
+            <li class="fee-group" id={group.id}>
+              <div class="fee-group__head">
+                <span class="fee-group__num" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <h3 class="fee-group__title">{group.title}</h3>
+              </div>
+              <dl class="fee-rows">
+                {group.rows.map((row) => (
+                  <div class:list={['fee-row', { 'fee-row--main': row.highlight }]}>
+                    <dt>{row.label}</dt>
+                    <dd>{row.amount}</dd>
+                  </div>
+                ))}
+              </dl>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="note-box">
+        <p>
+          <strong>About these amounts:</strong> {feesNote}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Need help with fees or joining?"
+    text="Call or email the school office to confirm amounts, payment terms, uniforms and what each fee covers."
+  />
+</BaseLayout>

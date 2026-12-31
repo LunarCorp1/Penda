@@ -19,6 +19,7 @@ export const site = {
     { label: 'Home', href: '/' },
     { label: 'About Us', href: '/about/' },
     { label: 'Academics', href: '/academics/' },
+    { label: 'Fees', href: '/fees/' },
     { label: 'Results', href: '/results/' },
     { label: 'School Updates', href: '/updates/' },
     { label: 'Contact', href: '/contact/' },

@@ -2165,6 +2165,111 @@ p:last-child {
   margin-bottom: 2rem;
 }
 
+/* ---------- Fees page ---------- */
+
+.fees-title {
+  margin-bottom: clamp(1.25rem, 2.5vw, 1.85rem);
+  font-size: clamp(1.25rem, 1.9vw, 1.5rem);
+  max-width: 24ch;
+}
+
+.fees-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--ink);
+}
+
+.fee-group {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 1rem clamp(1.5rem, 4vw, 4rem);
+  padding-block: clamp(1.75rem, 3.5vw, 2.75rem);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.fee-group__head {
+  display: grid;
+  grid-template-columns: clamp(2.4rem, 4.5vw, 3.4rem) minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.fee-group__num {
+  font-family: var(--sans);
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  font-weight: 850;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  color: var(--maroon);
+}
+
+.fee-group__title {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 750;
+  line-height: 1.15;
+  max-width: 16ch;
+}
+
+.fee-rows {
+  margin: 0;
+}
+
+.fee-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.2rem 1.5rem;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.fee-row:first-child {
+  padding-top: 0;
+}
+
+.fee-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.fee-row dt {
+  color: var(--muted);
+  font-size: 0.975rem;
+}
+
+.fee-row dd {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.fee-row--main dt {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.fee-row--main dd {
+  color: var(--maroon);
+}
+
+.admissions-aside__link {
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 720px) {
+  .fee-group {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+}
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 1180px) {

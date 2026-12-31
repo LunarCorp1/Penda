@@ -38,6 +38,7 @@ src/
   data/
     site.ts                 School name, location, contacts, navigation
     academics.ts            Education levels and wording
+    fees.ts                 Fee structure by class
     results.ts              School-reported pass rates
     updates.ts              School updates (news, events, announcements)
   layouts/
@@ -46,6 +47,7 @@ src/
     index.astro             Home
     about.astro             About Us
     academics.astro         Academics
+    fees.astro              Fees structure
     results.astro           Results
     updates/index.astro     School Updates list
     updates/[slug].astro    School Updates article
@@ -66,6 +68,8 @@ All school content lives in `src/data/`. Edit the files and rebuild.
   sample placeholders (`isSample: true`) and show a "Sample placeholder" badge.
   Replace them with confirmed school information, add the date, and set
   `isSample` to `false`. Update articles can be added or removed freely.
+- **Fees** — `src/data/fees.ts`. Amounts are in Malawi Kwacha (K), as supplied
+  in the school's fees structure. Edit the amounts there and rebuild.
 - **Academics** — `src/data/academics.ts`. Do not add subjects, programmes or
   qualifications unless the school has confirmed them.
 - **Contact details** — `src/data/site.ts`.
