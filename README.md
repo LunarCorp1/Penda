@@ -139,8 +139,29 @@ issues a public form key.
 
 ## Deployment
 
-The build output is the static `dist/` folder. Deploy it to any static host
-(Netlify, Cloudflare Pages, GitHub Pages, or a normal web server).
+Live site (hosted with Freebuff Sites on Cloudflare):
+**https://penda-high-schools-dhbpvx.freebuff.site**
+
+- `site.json` holds the site ID and the preview, production and custom-domain URLs.
+- `deploy.json` lists the Worker (`site-worker.mjs`) and the `dist/` folder.
+- `site-worker.mjs` serves `dist/` and returns the branded 404 page for unknown
+  addresses.
+
+To publish a new build:
+
+```bash
+PUBLIC_SITE_URL=https://penda-high-schools-dhbpvx.freebuff.site npm run build
+```
+
+Then deploy `deploy.json` to the Sites site (preview first, then production).
+
+Custom domain: `penda.lunarcorp.site` still points to another server
+(`185.27.134.179`). The DNS record for `lunarcorp.site` is managed in the
+Lunar Corp Cloudflare account and must be changed there by the owner.
+
+The build output is also a plain static `dist/` folder that can be deployed to
+any static host (Netlify, Cloudflare Pages, GitHub Pages, or a normal web
+server).
 
 GitHub Pages note: set `site` and `base` in `astro.config.mjs` if the site is
 served from a repository sub-path.
