@@ -24,5 +24,7 @@ The website shows them on the pages listed below.
 After adding or replacing a file, rebuild (`npm run build`) or restart `npm run dev`.
 A missing file shows a labelled placeholder box instead of a broken image.
 
-Do not edit or recolour people in photographs. Crop with CSS only (`object-fit: cover`).
+Do not edit or recolour people in photographs. Pages crop photos for display
+with CSS only (`object-fit: cover`). `gallery/secondary-group.jpg` was cropped to
+remove a camera date stamp, without cutting any people.
 Keep the alt text in the page files accurate when a photograph changes.

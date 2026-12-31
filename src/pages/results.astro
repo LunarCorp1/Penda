@@ -2,12 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { results, resultsNote, resultsYearNote } from '../data/results';
+
+const resultsSummary = results.map((result) => `${result.label} pass rate of ${result.value}`).join(' and ');
+const description = `School-reported results for Penda High Schools in Dyeratu, Chikwawa: ${resultsSummary}, as reported by the school.`;
 ---
 
-<BaseLayout
-  title="Results | Penda High Schools"
-  description="School-reported results for Penda High Schools in Dyeratu, Chikwawa: Form 2 JCE pass rate of 88% and MSCE pass rate of 76%, as reported by the school."
->
+<BaseLayout title="Results | Penda High Schools" description={description}>
   <header class="page-header">
     <div class="container page-header__inner">
       <div class="page-header__title">

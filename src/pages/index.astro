@@ -4,13 +4,13 @@ import Photo from '../components/Photo.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import UpdateCard from '../components/UpdateCard.astro';
 import ContactDetails from '../components/ContactDetails.astro';
-import { site, telHref } from '../data/site';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site';
 import { levels } from '../data/academics';
 import { results, resultsNote } from '../data/results';
 import { updates } from '../data/updates';
 
 const latestUpdates = updates.slice(0, 3);
-const primaryPhone = site.contact.managingDirector[0];
 ---
 
 <BaseLayout
@@ -204,20 +204,8 @@ const primaryPhone = site.contact.managingDirector[0];
     </div>
   </section>
 
-  <section class="cta-band" aria-labelledby="home-cta-title">
-    <div class="container cta-band__inner">
-      <div class="cta-band__copy">
-        <p class="eyebrow">Admissions</p>
-        <h2 id="home-cta-title">Considering Penda for your child?</h2>
-        <p>
-          Talk to us about joining day care, nursery, primary or secondary. Call the school or
-          prepare an admissions enquiry.
-        </p>
-      </div>
-      <div class="cta-band__actions">
-        <a class="btn btn--primary" href="/admissions/">Start an enquiry <span aria-hidden="true">→</span></a>
-        <a class="btn btn--outline" href={telHref(primaryPhone)}>Call {primaryPhone}</a>
-      </div>
-    </div>
-  </section>
+  <CtaBand
+    title="Considering Penda for your child?"
+    text="Talk to us about joining day care, nursery, primary or secondary. Call the school or prepare an admissions enquiry."
+  />
 </BaseLayout>
