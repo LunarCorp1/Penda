@@ -647,6 +647,10 @@ p:last-child {
 
 .logo-img--light {
   height: 54px;
+  padding: 6px 10px;
+  box-sizing: content-box;
+  background: var(--bg);
+  border-radius: var(--radius);
 }
 
 /* ---------- Mobile bar + drawer ---------- */
@@ -671,6 +675,7 @@ p:last-child {
 .mobile-bar .logo-img {
   height: 42px;
   max-width: 170px;
+  padding: 4px 7px;
 }
 
 .mobile-bar .wordmark__mark {
@@ -2163,6 +2168,27 @@ p:last-child {
 
 .not-found .lead {
   margin-bottom: 2rem;
+}
+
+/* ---------- Photo gallery (About page) ---------- */
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.8vw, 1.25rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.photo-grid .photo {
+  border: 0;
+}
+
+@media (max-width: 900px) {
+  .photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* ---------- Fees page ---------- */

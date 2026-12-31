@@ -1,11 +1,10 @@
 ---
 /**
- * Logo shows the official Penda logo from public/images/logo.(svg|png|webp)
- * when it exists at build time.
+ * Logo shows the official Penda logo from public/images/logo.png (or .svg / .webp)
+ * when it exists at build time. The file has a transparent background and sits on
+ * a cream plaque on dark surfaces (see .logo-img--light in global.css).
  *
- * The official logo was not supplied with the repository. Until it is added,
- * a typographic wordmark is shown instead. Drop the official file into
- * public/images/ and rebuild to switch to it.
+ * If the file is missing, a typographic wordmark is shown instead.
  */
 import { existsSync } from 'node:fs';
 import path from 'node:path';

@@ -3,6 +3,33 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Photo from '../components/Photo.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { levels } from '../data/academics';
+
+const gallery = [
+  {
+    src: '/images/gallery/day-care.jpg',
+    alt: 'Young learners in school uniform stand together outdoors at Penda High Schools',
+  },
+  {
+    src: '/images/gallery/early-years.jpg',
+    alt: 'Young learners in maroon school sweaters stand outside in front of shrubs at Penda High Schools',
+  },
+  {
+    src: '/images/gallery/primary.jpg',
+    alt: 'Primary pupils in white shirts and maroon uniform stand outside a classroom at Penda High Schools',
+  },
+  {
+    src: '/images/gallery/primary-learners.jpg',
+    alt: 'Primary learners in maroon school sweaters stand in a line against a brick wall at Penda High Schools',
+  },
+  {
+    src: '/images/gallery/secondary.jpg',
+    alt: 'Secondary students in maroon school sweaters gather outdoors at Penda High Schools',
+  },
+  {
+    src: '/images/gallery/secondary-group.jpg',
+    alt: 'A large group of secondary students in school uniform gathers outdoors at Penda High Schools',
+  },
+];
 ---
 
 <BaseLayout
@@ -26,8 +53,8 @@ import { levels } from '../data/academics';
     <div class="container split">
       <div class="split__media">
         <Photo
-          src="/images/about.jpg"
-          alt="Learners at Penda High Schools"
+          src="/images/students.jpg"
+          alt="Learners in maroon school uniform stand together outside at Penda High Schools"
           label="Learners at Penda High Schools"
           ratio="4/3"
           width={1200}
@@ -102,6 +129,26 @@ import { levels } from '../data/academics';
           enquiries from families in Dyeratu, Chikwawa and beyond.
         </p>
       </div>
+    </div>
+  </section>
+
+  <section class="section section--sand" aria-labelledby="school-life-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">School life</p>
+          <h2 id="school-life-title">Days at Penda High Schools.</h2>
+        </div>
+      </div>
+      <ul class="photo-grid">
+        {
+          gallery.map((photo) => (
+            <li>
+              <Photo src={photo.src} alt={photo.alt} ratio="4/3" width={1200} height={900} />
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 

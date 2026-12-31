@@ -23,7 +23,7 @@ Requires Node.js 22 or newer.
 public/
   favicon.svg               Temporary monogram icon (replace with the official logo)
   robots.txt
-  images/                   School photographs and official logo go here (see images/README.md)
+  images/                   Official logo and school photographs (see images/README.md)
 src/
   components/
     Header.astro            Top bar, desktop nav, admissions button, mobile menu + script
@@ -85,19 +85,21 @@ Defined once in `src/styles/global.css`:
 | Gold accent | `#C9A227` |
 | Main text | `#282326` |
 
-## Missing assets and information
+## Missing information
 
-These items were not supplied with the project. They must come from the school:
+The official logo and school photographs are in `public/images/`. These items
+still need to come from the school:
 
-- **Official logo** — add `public/images/logo.png` (or `.svg` / `.webp`).
-  Until then a typographic wordmark is shown and `public/favicon.svg` is a
-  temporary monogram.
-- **School photographs** — add the files listed in `public/images/README.md`.
 - **Mission and vision statements** — not shown because no verified wording was
   supplied. Add verified text to `src/pages/about.astro` when available.
 - **Academic years for the results** — not shown yet (see `src/data/results.ts`).
+- **School Updates content and photos** — the three entries are sample
+  placeholders. Add real updates and photos in `src/data/updates.ts` and
+  `public/images/updates/`.
 - **Official social media accounts** — no footer social links are shown because
   no official accounts were supplied.
+- **Favicon** — `public/favicon.svg` is still a temporary monogram. Replace it
+  with an icon made from the official logo.
 - **Production domain** — set `PUBLIC_SITE_URL` at build time to enable
   canonical links and Open Graph URLs.
 
