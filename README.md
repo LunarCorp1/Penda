@@ -5,6 +5,8 @@ Static, responsive website for **Penda High Schools**, Dyeratu, Chikwawa, Malawi
 Built with [Astro](https://astro.build). Pages are pre-rendered to HTML at build time.
 Only the mobile menu and the admissions form send JavaScript to the browser.
 
+Live site: **https://penda.lunarcorp.site/**
+
 ## Commands
 
 ```bash
@@ -22,8 +24,9 @@ Requires Node.js 22 or newer.
 ```
 public/
   favicon.png               Browser tab icon made from the official logo mark
-  robots.txt
-  images/                   Official logo and school photographs (see images/README.md)
+  robots.txt                Crawler access rules + sitemap URL
+  llms.txt                  Plain-language summary for AI and browsing agents
+  images/                   Official logo, og.jpg and school photographs (see images/README.md)
 src/
   components/
     Header.astro            Top bar, desktop nav, admissions button, mobile menu + script
@@ -36,23 +39,27 @@ src/
     CtaBand.astro           Admissions call-to-action band
     AdmissionsForm.astro    Enquiry form markup, validation and feedback script
   data/
-    site.ts                 School name, location, contacts, navigation
+    site.ts                 School name, location, contacts, canonical URL, navigation
+    seo.ts                  JSON-LD builders (School, WebSite, WebPage, BreadcrumbList, Article, FAQPage)
     academics.ts            Education levels and wording
     fees.ts                 Fee structure by class
     results.ts              School-reported pass rates
     updates.ts              School updates (news, events, announcements)
   layouts/
-    BaseLayout.astro        HTML shell, fonts, SEO tags, Open Graph, JSON-LD
+    BaseLayout.astro        HTML shell, fonts, SEO tags, canonical, Open Graph, JSON-LD
   pages/
     index.astro             Home
     about.astro             About Us
     academics.astro         Academics
     fees.astro              Fees structure
     results.astro           Results
+    school-information.astro  School information for parents (with FAQ)
+    choosing-a-school.astro   Guide for parents on choosing a school in Chikwawa
     updates/index.astro     School Updates list
     updates/[slug].astro    School Updates article
     admissions.astro        Admissions enquiry
     contact.astro           Contact
+    sitemap.xml.ts          Builds /sitemap.xml from canonical, indexable pages
     404.astro               Page not found
   styles/
     global.css              All site styles and brand tokens
@@ -66,8 +73,10 @@ All school content lives in `src/data/`. Edit the files and rebuild.
   (for example `'2025'`) when the school confirms it.
 - **School updates** — `src/data/updates.ts`. The three current entries are
   sample placeholders (`isSample: true`) and show a "Sample placeholder" badge.
-  Replace them with confirmed school information, add the date, and set
-  `isSample` to `false`. Update articles can be added or removed freely.
+  Sample articles are `noindex` and are left out of the sitemap, and they do not
+  get Article structured data. Replace them with confirmed school information,
+  add the date, and set `isSample` to `false`. Update articles can be added or
+  removed freely.
 - **Fees** — `src/data/fees.ts`. Amounts are in Malawi Kwacha (K), as supplied
   in the school's fees structure. Edit the amounts there and rebuild.
 - **Academics** — `src/data/academics.ts`. Do not add subjects, programmes or
@@ -75,6 +84,8 @@ All school content lives in `src/data/`. Edit the files and rebuild.
 - **Contact details** — `src/data/site.ts`.
 - **Logo** — `public/images/logo.png` (transparent background, trimmed).
   The browser tab icon is `public/favicon.png`.
+- **Social share image** — `public/images/og.jpg` (1200 × 630). Replace it with
+  a real school photo if the school prefers.
 
 ### Brand colours
 
@@ -98,10 +109,11 @@ still need to come from the school:
 - **School Updates content and photos** — the three entries are sample
   placeholders. Add real updates and photos in `src/data/updates.ts` and
   `public/images/updates/`.
-- **Official social media accounts** — no footer social links are shown because
-  no official accounts were supplied.
-- **Production domain** — set `PUBLIC_SITE_URL` at build time to enable
-  canonical links and Open Graph URLs.
+- **Facilities list** — not published until the school confirms details.
+- **Street address, GPS pin and opening hours** — not published because the
+  school has not supplied them. Add them only when confirmed.
+- **Official social media accounts** — no social links are shown because no
+  official accounts were supplied.
 
 ## Admissions form
 
@@ -126,38 +138,54 @@ issues a public form key.
 
 ## SEO and metadata
 
-- Each page sets its own `<title>` and description through `BaseLayout`.
-- Open Graph and Twitter card tags are included.
-- Canonical and `og:url` are added when `PUBLIC_SITE_URL` is set:
+- Canonical website: **https://penda.lunarcorp.site/**. Set `PUBLIC_SITE_URL`
+  at build time to override (for a domain change):
 
   ```bash
-  PUBLIC_SITE_URL=https://your-domain.example npm run build
+  PUBLIC_SITE_URL=https://penda.lunarcorp.site npm run build
   ```
 
-- `robots.txt` allows all pages.
-- JSON-LD `EducationalOrganization` uses only confirmed details.
+  If it is not set, the build falls back to `https://penda.lunarcorp.site`.
+- Every page has a unique `<title>`, meta description, canonical URL, Open Graph
+  tags, Twitter card tags and JSON-LD.
+- JSON-LD includes `School`, `WebSite` and `WebPage` on every indexed page,
+  `BreadcrumbList` on nested pages, `FAQPage` on `/school-information/`, and
+  `Article` only on confirmed School Updates articles. No ratings, reviews,
+  opening hours, street address or GPS data are published.
+- `/sitemap.xml` lists only canonical, indexable pages. It leaves out the 404
+  page and sample update articles.
+- `robots.txt` allows search engines and AI discovery crawlers (Googlebot,
+  Bingbot, OAI-SearchBot, ChatGPT-User, Google-Extended, GPTBot) and points to
+  the sitemap.
+- `llms.txt` gives a short factual summary for AI agents. It is an optional
+  experiment and does not guarantee any AI visibility.
+- Sample School Updates articles are `noindex` until they are replaced with
+  confirmed content.
+- Cloudflare currently adds a managed block to `robots.txt` that disallows
+  Google-Extended, GPTBot and several other AI crawlers, and it returns HTTP 403
+  to GPTBot. Change this in the Cloudflare dashboard if the school wants those
+  crawlers to have access. See `SEO.md`.
 
 ## Deployment
 
 Live site (hosted with Freebuff Sites on Cloudflare):
-**https://penda-high-schools-dhbpvx.freebuff.site**
+**https://penda.lunarcorp.site/** (custom domain) and
+`https://penda-high-schools-dhbpvx.freebuff.site` (Sites production URL).
 
 - `site.json` holds the site ID and the preview, production and custom-domain URLs.
 - `deploy.json` lists the Worker (`site-worker.mjs`) and the `dist/` folder.
-- `site-worker.mjs` serves `dist/` and returns the branded 404 page for unknown
-  addresses.
+- `site-worker.mjs` serves `dist/`, turns directory redirects into 301s, and
+  returns the branded 404 page for unknown addresses.
 
 To publish a new build:
 
 ```bash
-PUBLIC_SITE_URL=https://penda-high-schools-dhbpvx.freebuff.site npm run build
+PUBLIC_SITE_URL=https://penda.lunarcorp.site npm run build
 ```
 
 Then deploy `deploy.json` to the Sites site (preview first, then production).
-
-Custom domain: `penda.lunarcorp.site` still points to another server
-(`185.27.134.179`). The DNS record for `lunarcorp.site` is managed in the
-Lunar Corp Cloudflare account and must be changed there by the owner.
+The custom domain `penda.lunarcorp.site` is attached to the Sites site through
+Cloudflare.
 
 The build output is also a plain static `dist/` folder that can be deployed to
 any static host (Netlify, Cloudflare Pages, GitHub Pages, or a normal web

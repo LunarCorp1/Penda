@@ -8,7 +8,8 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { site } from '../data/site';
+import { site, siteUrl } from '../data/site';
+import { articleNode, buildPageGraph, type Crumb } from '../data/seo';
 
 interface Props {
   title: string;
@@ -16,34 +17,57 @@ interface Props {
   /** og:type value, for example "website" or "article". */
   type?: 'website' | 'article';
   noindex?: boolean;
+  /** Breadcrumb trail, starting with Home. Omit on the home page. */
+  breadcrumbs?: Crumb[];
+  /** Extra JSON-LD nodes for this page (for example FAQPage or Article). */
+  extraSchema?: Record<string, unknown>[];
+  /** Set for genuine, confirmed School Updates articles only. */
+  article?: {
+    publishedTime: string | null;
+    image?: string;
+  };
 }
 
-const { title, description, type = 'website', noindex = false } = Astro.props;
+const {
+  title,
+  description,
+  type = 'website',
+  noindex = false,
+  breadcrumbs,
+  extraSchema = [],
+  article,
+} = Astro.props;
 
-const siteUrl = (import.meta.env.PUBLIC_SITE_URL ?? '').replace(/\/+$/, '');
-const canonical = siteUrl ? new URL(Astro.url.pathname, siteUrl).href : undefined;
+const canonical = new URL(Astro.url.pathname, `${siteUrl}/`).href;
 
-// Open Graph image: uses public/images/og.jpg when the school supplies one.
+// Open Graph image: uses public/images/og.jpg when present.
 const ogImageFile = path.join(process.cwd(), 'public', 'images', 'og.jpg');
-const ogImage =
-  siteUrl && existsSync(ogImageFile) ? `${siteUrl}/images/og.jpg` : undefined;
+const hasOgImage = existsSync(ogImageFile);
+const ogImage = hasOgImage ? `${siteUrl}/images/og.jpg` : `${siteUrl}/images/hero.jpg`;
+const ogImageAlt = hasOgImage
+  ? 'Penda High Schools logo and school name'
+  : 'Secondary learners at Penda High Schools in Dyeratu, Chikwawa';
 
-// Structured data uses only confirmed details from the project brief.
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'EducationalOrganization',
-  name: site.name,
-  description: site.description,
-  email: site.email,
-  telephone: site.contact.managingDirector[0],
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Dyeratu',
-    addressRegion: 'Chikwawa',
-    addressCountry: 'MW',
-  },
-  ...(canonical ? { url: canonical } : {}),
-};
+const extraNodes: Record<string, unknown>[] = [...extraSchema];
+if (article) {
+  extraNodes.push(
+    articleNode({
+      url: canonical,
+      title,
+      description,
+      datePublished: article.publishedTime,
+      image: article.image,
+    }),
+  );
+}
+
+const jsonLd = buildPageGraph({
+  url: canonical,
+  title,
+  description,
+  breadcrumbs,
+  extraNodes,
+});
 ---
 
 <!doctype html>
@@ -53,10 +77,11 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {noindex ? <meta name="robots" content="noindex" /> : null}
-    {canonical ? <link rel="canonical" href={canonical} /> : null}
+    {noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
+    <link rel="canonical" href={canonical} />
 
     <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
     <meta name="theme-color" content="#6A1E2D" />
 
     <meta property="og:site_name" content={site.name} />
@@ -64,13 +89,24 @@ const jsonLd = {
     <meta property="og:type" content={type} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    {canonical ? <meta property="og:url" content={canonical} /> : null}
-    {ogImage ? <meta property="og:image" content={ogImage} /> : null}
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    {
+      hasOgImage ? (
+        <>
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta property="og:image:type" content="image/jpeg" />
+        </>
+      ) : null
+    }
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    {ogImage ? <meta name="twitter:image" content={ogImage} /> : null}
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
 
     <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>

@@ -11,12 +11,27 @@ export function getStaticPaths() {
 }
 
 const { update } = Astro.props;
+
+// Only genuine, confirmed updates get Article structured data, and only they
+// are indexed. Sample placeholders stay noindex until replaced.
+const publishedIso = (() => {
+  if (!update.date) return null;
+  const parsed = Date.parse(update.date);
+  return Number.isNaN(parsed) ? null : new Date(parsed).toISOString().slice(0, 10);
+})();
 ---
 
 <BaseLayout
   title={`${update.title} | School Updates | Penda High Schools`}
   description={update.excerpt}
-  type="article"
+  type={update.isSample ? 'website' : 'article'}
+  noindex={update.isSample}
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'School Updates', href: '/updates/' },
+    { name: update.title, href: `/updates/${update.slug}/` },
+  ]}
+  article={update.isSample ? undefined : { publishedTime: publishedIso, image: update.image.src }}
 >
   <article>
     <header class="page-header page-header--article">

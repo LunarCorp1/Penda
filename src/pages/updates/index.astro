@@ -7,8 +7,12 @@ const hasSamples = updates.some((update) => update.isSample);
 ---
 
 <BaseLayout
-  title="School Updates | Penda High Schools"
-  description="News, events, announcements and academic updates from Penda High Schools in Dyeratu, Chikwawa, Malawi."
+  title="School Updates | Penda High Schools, Chikwawa"
+  description="News, events, announcements and academic updates from Penda High Schools in Dyeratu, Chikwawa, Malawi. Current entries are sample placeholders until the school publishes confirmed updates."
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'School Updates', href: '/updates/' },
+  ]}
 >
   <header class="page-header">
     <div class="container page-header__inner">

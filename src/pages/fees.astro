@@ -5,8 +5,12 @@ import { feeGroups, feesNote } from '../data/fees';
 ---
 
 <BaseLayout
-  title="Fees | Penda High Schools"
-  description="Fee structure for Penda High Schools in Dyeratu, Chikwawa, Malawi: registration, fees for day scholars and boarders, uniform and logo, from day care and nursery to secondary."
+  title="School Fees Structure | Penda High Schools, Chikwawa"
+  description="Penda High Schools fees in Dyeratu, Chikwawa, Malawi: registration, term fees for day scholars and boarders, uniform and logo for day care, nursery, primary and secondary classes."
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Fees', href: '/fees/' },
+  ]}
 >
   <header class="page-header">
     <div class="container page-header__inner">
@@ -17,6 +21,7 @@ import { feeGroups, feesNote } from '../data/fees';
       <p class="lead">
         What families pay at Penda High Schools, from day care and nursery through primary to
         secondary. The amounts below come from the new fees structure shared by the school.
+        Amounts are in Malawi Kwacha (K).
       </p>
     </div>
   </header>
@@ -24,6 +29,11 @@ import { feeGroups, feesNote } from '../data/fees';
   <section class="section" aria-labelledby="fees-title">
     <div class="container">
       <h2 class="fees-title" id="fees-title">Fees for each class.</h2>
+      <p class="fees-intro">
+        The school lists a registration fee, school fees, a uniform amount and a logo amount for
+        each class. Where the fees structure gives separate amounts for day scholars and
+        boarders, both are shown.
+      </p>
 
       <ol class="fees-list">
         {
@@ -51,6 +61,11 @@ import { feeGroups, feesNote } from '../data/fees';
       <div class="note-box">
         <p>
           <strong>About these amounts:</strong> {feesNote}
+        </p>
+        <p>
+          Not sure which class applies? See the
+          <a class="text-link" href="/academics/">education levels at Penda</a> or
+          <a class="text-link" href="/contact/">contact the school office</a>.
         </p>
       </div>
     </div>

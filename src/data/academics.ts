@@ -26,7 +26,7 @@ export const levels: Level[] = [
     summary: 'Foundational schooling that builds reading, writing and numeracy, and the confidence to ask questions.',
     paragraphs: [
       'Our primary section gives children a strong start in the core skills of reading, writing and mathematics. Teachers guide each pupil step by step and encourage good habits of work and behaviour.',
-      'Primary education at Penda prepares pupils to move forward into secondary education with confidence.',
+      'The school fees structure lists primary classes as Nest (Grade 1–3), Grade 4–6 and Grade 7 (Std 8), with separate fees for day scholars and boarders. Primary education at Penda prepares pupils to move forward into secondary education with confidence.',
     ],
   },
   {
@@ -35,7 +35,7 @@ export const levels: Level[] = [
     summary: 'Secondary schooling that takes learners beyond the basics and prepares them for national examinations.',
     paragraphs: [
       'The secondary section at Penda High Schools continues each learner’s academic growth. Students follow a broad secondary education and are supported to prepare for national examinations.',
-      'Learners at this stage are encouraged to take more responsibility for their own study and to aim high in all they do.',
+      'The fees structure lists separate fees for day scholars and boarders in the secondary section. Learners at this stage are encouraged to take more responsibility for their own study and to aim high in all they do.',
     ],
   },
   {

@@ -3,6 +3,11 @@ export interface NavItem {
   href: string;
 }
 
+/** Canonical website address. Set PUBLIC_SITE_URL at build time to override. */
+export const siteUrl = (
+  import.meta.env.PUBLIC_SITE_URL || 'https://penda.lunarcorp.site'
+).replace(/\/+$/, '');
+
 export const site = {
   name: 'Penda High Schools',
   shortName: 'Penda',
@@ -14,7 +19,7 @@ export const site = {
     bursar: ['+265 888 895 274'],
   },
   description:
-    'Penda High Schools is a school in Dyeratu, Chikwawa, Malawi. It offers day care and nursery, primary education, and secondary education from Form 1 to Form 4.',
+    'Penda High Schools is a fee-paying school in Dyeratu, Chikwawa, Malawi. It offers day care and nursery, primary education, and secondary education from Form 1 to Form 4.',
   nav: [
     { label: 'Home', href: '/' },
     { label: 'About Us', href: '/about/' },

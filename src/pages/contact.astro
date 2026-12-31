@@ -6,8 +6,12 @@ import { site } from '../data/site';
 ---
 
 <BaseLayout
-  title="Contact | Penda High Schools"
-  description="Contact Penda High Schools in Dyeratu, Chikwawa, Malawi. Phone the Managing Director or Bursar, or email pendahighschools@gmail.com."
+  title="Contact & Location | Penda High Schools, Dyeratu, Chikwawa"
+  description="Contact Penda High Schools in Dyeratu, Chikwawa, Malawi. Call the Managing Director on +265 993 85 66 11 or +265 888 85 66 11, call the Bursar, or email pendahighschools@gmail.com."
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Contact', href: '/contact/' },
+  ]}
 >
   <header class="page-header">
     <div class="container page-header__inner">
@@ -16,7 +20,13 @@ import { site } from '../data/site';
         <h1>Contact Penda High Schools.</h1>
       </div>
       <p class="lead">
-        Reach the school by phone or email. Penda High Schools is in {site.contact.location}.
+        Reach the school by phone or email. Penda High Schools is in {site.contact.location},
+        in the Chikwawa District of southern Malawi.
+      </p>
+      <p class="lead">
+        For admissions and general enquiries, call the Managing Director or send an email. For
+        fees and payments, call the Bursar. There is no street address published on this website;
+        use the map link below to find Dyeratu, Chikwawa.
       </p>
     </div>
   </header>

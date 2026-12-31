@@ -1,11 +1,26 @@
 /**
  * Worker for Freebuff Sites hosting.
  * Serves the static Astro build (dist/) and shows the branded 404 page for
- * missing addresses.
+ * missing addresses. Turns directory redirects (307) into permanent 301s.
  */
 export default {
   async fetch(request, env) {
     const response = await env.ASSETS.fetch(request);
+
+    if (request.method === 'GET' && (response.status === 307 || response.status === 308)) {
+      const location = response.headers.get('location');
+      if (location) {
+        const url = new URL(request.url);
+        const target = new URL(location, url);
+        const wantSlash = `${url.pathname.replace(/\/+$/, '')}/`;
+        if (target.origin === url.origin && target.pathname === wantSlash) {
+          return new Response(null, {
+            status: 301,
+            headers: { location: `${target.pathname}${target.search}` },
+          });
+        }
+      }
+    }
 
     if (response.status === 404 && request.method === 'GET') {
       const url = new URL(request.url);

@@ -5,7 +5,6 @@ import SectionHeading from '../components/SectionHeading.astro';
 import UpdateCard from '../components/UpdateCard.astro';
 import ContactDetails from '../components/ContactDetails.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { site } from '../data/site';
 import { levels } from '../data/academics';
 import { results, resultsNote } from '../data/results';
 import { updates } from '../data/updates';
@@ -14,18 +13,19 @@ const latestUpdates = updates.slice(0, 3);
 ---
 
 <BaseLayout
-  title="Penda High Schools | Dyeratu, Chikwawa, Malawi"
-  description={site.description}
+  title="Penda High Schools | Nursery to Form 4 in Dyeratu, Chikwawa"
+  description="Penda High Schools is a fee-paying school in Dyeratu, Chikwawa, Malawi. Day care, nursery, primary and secondary education from Form 1 to Form 4. School-reported results: 88% JCE and 76% MSCE. Call +265 993 85 66 11."
 >
   <section class="hero" aria-labelledby="hero-title">
     <div class="container hero__grid">
       <div class="hero__copy">
         <p class="eyebrow">Dyeratu · Chikwawa · Malawi</p>
-        <h1 id="hero-title">Learning that grows with every child, <em>from nursery to Form 4.</em></h1>
+        <h1 id="hero-title">Penda High Schools: learning that grows with every child, <em>from nursery to Form 4.</em></h1>
         <p class="hero__lead">
-          Penda High Schools is a school in Dyeratu, Chikwawa. We care for and teach children
-          from day care and nursery through primary education to secondary education in Forms 1
-          to 4.
+          Penda High Schools is a fee-paying school in Dyeratu, Chikwawa, in southern Malawi. We
+          care for and teach children from day care and nursery through primary education to
+          secondary education in Forms 1 to 4. Day scholar and boarder places are listed in the
+          fees structure.
         </p>
         <div class="hero__actions">
           <a class="btn btn--primary" href="/admissions/">Admissions enquiries <span aria-hidden="true">→</span></a>
@@ -86,6 +86,46 @@ const latestUpdates = updates.slice(0, 3);
       </div>
     </div>
   </div>
+
+  <section class="section section--sand" aria-labelledby="glance-title">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Penda at a glance"
+        title="A school in Dyeratu, Chikwawa, for every stage of learning."
+        id="glance-title"
+      />
+      <dl class="info-grid">
+        <div>
+          <dt>Location</dt>
+          <dd>Dyeratu, Chikwawa District, Southern Malawi</dd>
+        </div>
+        <div>
+          <dt>Education levels</dt>
+          <dd>Day care, nursery and reception; primary (Grade 1–7 / Std 8); secondary (Form 1–4)</dd>
+        </div>
+        <div>
+          <dt>Boarding</dt>
+          <dd>Boarder places are listed in the fees structure for primary and secondary classes.</dd>
+        </div>
+        <div>
+          <dt>Reported results</dt>
+          <dd>88% Form 2 JCE and 76% MSCE pass rates, reported by the school and not independently verified</dd>
+        </div>
+        <div>
+          <dt>School office</dt>
+          <dd><a href="tel:+265993856611">+265 993 85 66 11</a> · <a href="mailto:pendahighschools@gmail.com">pendahighschools@gmail.com</a></dd>
+        </div>
+        <div>
+          <dt>For parents</dt>
+          <dd>
+            <a href="/school-information/">School information</a> ·
+            <a href="/choosing-a-school/">Choosing a school in Chikwawa</a> ·
+            <a href="/fees/">Fees structure</a>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
 
   <section class="feature-band" aria-labelledby="about-preview-title">
     <div class="container feature-band__grid">

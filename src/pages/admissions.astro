@@ -5,8 +5,12 @@ import { site, telHref, mailtoHref } from '../data/site';
 ---
 
 <BaseLayout
-  title="Admissions | Penda High Schools"
-  description="Admissions enquiries for Penda High Schools in Dyeratu, Chikwawa, Malawi. Contact the school about day care, nursery, primary education and Form 1 to Form 4."
+  title="Admissions Enquiries | Penda High Schools, Chikwawa"
+  description="How to enquire about joining Penda High Schools in Dyeratu, Chikwawa, Malawi: day care, nursery, primary education and secondary Form 1 to Form 4. Call or email the school office."
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Admissions', href: '/admissions/' },
+  ]}
 >
   <header class="page-header">
     <div class="container page-header__inner">
@@ -16,7 +20,13 @@ import { site, telHref, mailtoHref } from '../data/site';
       </div>
       <p class="lead">
         Enrolling your child at Penda High Schools starts with a conversation. Call or email the
-        school, or use the enquiry form to check your details and prepare a message.
+        school, or use the enquiry form to check your details and prepare a message. Families
+        ask about day care, nursery, reception, primary classes and secondary entry from Form 1
+        to Form 4.
+      </p>
+      <p class="lead">
+        The school office can confirm which classes have places, the current fees and the
+        documents needed. This page does not take online payments or applications.
       </p>
     </div>
   </header>

@@ -33,8 +33,12 @@ const gallery = [
 ---
 
 <BaseLayout
-  title="About Us | Penda High Schools"
-  description="Learn about Penda High Schools in Dyeratu, Chikwawa, Malawi: a school for day care, nursery, primary and secondary education from Form 1 to Form 4."
+  title="About Us | Penda High Schools, Dyeratu, Chikwawa"
+  description="About Penda High Schools in Dyeratu, Chikwawa, Malawi: a fee-paying school for day care, nursery, primary and secondary education from Form 1 to Form 4, with day scholar and boarder places."
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'About Us', href: '/about/' },
+  ]}
 >
   <header class="page-header">
     <div class="container page-header__inner">
@@ -73,6 +77,11 @@ const gallery = [
           Because the school covers every stage from early years to Form 4, children can
           progress through their schooling in one place, with teachers who know them and their
           families.
+        </p>
+        <p>
+          <a class="text-link" href="/school-information/">
+            School information for parents <span aria-hidden="true">→</span>
+          </a>
         </p>
       </div>
     </div>

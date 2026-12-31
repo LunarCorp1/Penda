@@ -1,2 +1,33 @@
+# robots.txt for Penda High Schools
+# Canonical website: https://penda.lunarcorp.site/
+
+# All search engines and web-browsing agents may read public pages.
 User-agent: *
 Allow: /
+
+# Search engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# ChatGPT Search (search index) and user-requested browsing
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+# Google generative AI services that use public content for grounding
+User-agent: Google-Extended
+Allow: /
+
+# GPTBot is OpenAI's model-training crawler. It is not needed for ChatGPT
+# Search (OAI-SearchBot) or user browsing (ChatGPT-User). It is allowed here
+# under the site-wide policy. Add "Disallow: /" above if the school prefers
+# not to allow model training.
+User-agent: GPTBot
+Allow: /
+
+Sitemap: https://penda.lunarcorp.site/sitemap.xml
