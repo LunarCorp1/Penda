@@ -5,6 +5,19 @@
  */
 export default {
   async fetch(request, env) {
+    // Permanent redirect for directory URLs without a trailing slash.
+    if (request.method === 'GET' || request.method === 'HEAD') {
+      const url = new URL(request.url);
+      const lastSegment = url.pathname.split('/').pop() ?? '';
+      if (!url.pathname.endsWith('/') && !lastSegment.includes('.')) {
+        url.pathname = `${url.pathname}/`;
+        return new Response(null, {
+          status: 301,
+          headers: { location: `${url.pathname}${url.search}` },
+        });
+      }
+    }
+
     const response = await env.ASSETS.fetch(request);
 
     if (request.method === 'GET' && (response.status === 307 || response.status === 308)) {
