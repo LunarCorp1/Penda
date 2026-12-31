@@ -3,49 +3,56 @@ import Logo from './Logo.astro';
 import { site, telHref, mailtoHref } from '../data/site';
 
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
-const isActive = (href: string) =>
-  href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`);
+const isActive = (href: string) => {
+  const target = href.replace(/\/+$/, '') || '/';
+  return target === '/' ? path === '/' : path === target || path.startsWith(`${target}/`);
+};
 
 const primaryPhone = site.contact.managingDirector[0];
+const nav = site.nav;
 ---
 
-<div class="topbar">
-  <div class="container topbar__inner">
-    <p>{site.location}</p>
-    <div class="topbar__links">
-      <a href={telHref(primaryPhone)}>{primaryPhone}</a>
-      <span class="topbar__sep" aria-hidden="true">·</span>
-      <a href={mailtoHref()}>{site.email}</a>
-    </div>
+<aside class="rail" id="site-header">
+  <a class="brand rail__brand" href="/" aria-label="Penda High Schools — home">
+    <Logo variant="light" />
+  </a>
+  <p class="rail__label">{site.location}</p>
+
+  <nav class="rail__nav" aria-label="Primary">
+    <ul class="rail__nav-list">
+      {
+        nav.map((item, index) => (
+          <li>
+            <a
+              class:list={['rail__link', { 'is-active': isActive(item.href) }]}
+              href={item.href}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+            >
+              <span class="num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <span>{item.label}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  <a class="btn btn--gold rail__cta" href="/admissions/">Admissions enquiries <span aria-hidden="true">→</span></a>
+
+  <div class="rail__contact">
+    <p class="rail__contact-title">School office</p>
+    <a href={telHref(primaryPhone)}>{primaryPhone}</a>
+    <a href={mailtoHref()}>{site.email}</a>
   </div>
-</div>
+</aside>
 
-<header class="site-header" id="site-header">
-  <div class="container site-header__inner">
+<div class="mobile-bar">
+  <div class="container mobile-bar__inner">
     <a class="brand" href="/" aria-label="Penda High Schools — home">
-      <Logo />
+      <Logo variant="light" />
     </a>
-
-    <nav class="nav" aria-label="Primary">
-      <ul class="nav__list">
-        {
-          site.nav.map((item) => (
-            <li>
-              <a
-                class:list={['nav__link', { 'is-active': isActive(item.href) }]}
-                href={item.href}
-                aria-current={isActive(item.href) ? 'page' : undefined}
-              >
-                {item.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
-
-    <div class="site-header__actions">
-      <a class="btn btn--primary btn--sm" href="/admissions/">Admissions</a>
+    <div class="mobile-bar__actions">
+      <a class="btn btn--gold btn--sm mobile-bar__cta" href="/admissions/">Admissions</a>
       <button
         class="menu-toggle"
         type="button"
@@ -61,53 +68,60 @@ const primaryPhone = site.contact.managingDirector[0];
       </button>
     </div>
   </div>
+</div>
 
-  <div class="mobile-menu" id="mobile-menu" hidden>
-    <nav class="container mobile-menu__inner" aria-label="Mobile">
-      <ul class="mobile-menu__list">
-        {
-          site.nav.map((item) => (
-            <li>
-              <a
-                class:list={{ 'is-active': isActive(item.href) }}
-                href={item.href}
-                aria-current={isActive(item.href) ? 'page' : undefined}
-              >
-                {item.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
+<div class="drawer" id="mobile-menu" hidden>
+  <div class="drawer__backdrop" data-menu-close></div>
+  <nav class="drawer__panel" aria-label="Mobile">
+    <div class="drawer__head">
+      <Logo variant="light" />
+      <button class="drawer__close" type="button" aria-label="Close menu" data-menu-close>
+        <span aria-hidden="true">✕</span>
+      </button>
+    </div>
 
-      <div class="mobile-menu__footer">
-        <a class="btn btn--primary" href="/admissions/">Admissions enquiries</a>
-        <div class="mobile-menu__contact">
-          <span>Managing Director: <a href={telHref(primaryPhone)}>{primaryPhone}</a></span>
-          <span>Email: <a href={mailtoHref()}>{site.email}</a></span>
-          <span>{site.location}</span>
-        </div>
+    <ul class="drawer__nav">
+      {
+        nav.map((item, index) => (
+          <li>
+            <a
+              class:list={{ 'is-active': isActive(item.href) }}
+              href={item.href}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+            >
+              <span class="num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <span>{item.label}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="drawer__foot">
+      <a class="btn btn--gold" href="/admissions/">Admissions enquiries</a>
+      <div class="drawer__contact">
+        <span>Managing Director: <a href={telHref(primaryPhone)}>{primaryPhone}</a></span>
+        <span>Email: <a href={mailtoHref()}>{site.email}</a></span>
+        <span>{site.location}</span>
       </div>
-    </nav>
-  </div>
-</header>
+    </div>
+  </nav>
+</div>
 
 <script>
   const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
   const menu = document.getElementById('mobile-menu');
-  const header = document.getElementById('site-header');
 
-  if (toggle && menu && header) {
-    const desktop = window.matchMedia('(min-width: 961px)');
+  if (toggle && menu) {
+    const desktop = window.matchMedia('(min-width: 1024px)');
 
     const setOpen = (open: boolean, returnFocus = false) => {
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       menu.hidden = !open;
-      header.classList.toggle('is-open', open);
       document.body.classList.toggle('menu-open', open);
       if (open) {
-        menu.querySelector<HTMLElement>('a')?.focus();
+        menu.querySelector<HTMLElement>('a[href]')?.focus();
       } else if (returnFocus) {
         toggle.focus();
       }
@@ -115,7 +129,7 @@ const primaryPhone = site.contact.managingDirector[0];
 
     toggle.addEventListener('click', () => {
       const isOpen = toggle.getAttribute('aria-expanded') === 'true';
-      setOpen(!isOpen);
+      setOpen(!isOpen, isOpen);
     });
 
     document.addEventListener('keydown', (event) => {
@@ -126,8 +140,25 @@ const primaryPhone = site.contact.managingDirector[0];
 
     menu.addEventListener('click', (event) => {
       const target = event.target as HTMLElement | null;
-      if (target?.closest('a')) {
+      if (target?.closest('[data-menu-close]') || target?.closest('a')) {
         setOpen(false);
+      }
+    });
+
+    menu.addEventListener('keydown', (event) => {
+      if (event.key !== 'Tab') return;
+      const focusables = Array.from(
+        menu.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'),
+      ).filter((el) => el.offsetParent !== null);
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
       }
     });
 

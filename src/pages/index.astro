@@ -18,8 +18,8 @@ const primaryPhone = site.contact.managingDirector[0];
   description={site.description}
 >
   <section class="hero" aria-labelledby="hero-title">
-    <div class="container hero__grid">
-      <div class="hero__content">
+    <div class="container">
+      <div class="hero__inner">
         <p class="eyebrow">Dyeratu · Chikwawa · Malawi</p>
         <h1 id="hero-title">Learning that grows with every child, <em>from nursery to Form 4.</em></h1>
         <p class="hero__lead">
@@ -31,49 +31,58 @@ const primaryPhone = site.contact.managingDirector[0];
           <a class="btn btn--primary" href="/admissions/">Admissions enquiries <span aria-hidden="true">→</span></a>
           <a class="btn btn--outline" href="/about/">About the school</a>
         </div>
-        <dl class="hero__facts">
-          <div>
-            <dt>Levels</dt>
-            <dd>Day care to Form 4</dd>
-          </div>
-          <div>
-            <dt>Form 2 JCE</dt>
-            <dd>88% <span>school-reported</span></dd>
-          </div>
-          <div>
-            <dt>MSCE</dt>
-            <dd>76% <span>school-reported</span></dd>
-          </div>
-        </dl>
       </div>
 
-      <div class="hero__media">
-        <div class="hero__frame">
+      <div class="hero__showcase">
+        <div class="hero__photo">
           <Photo
             src="/images/hero.jpg"
             alt="Learners at Penda High Schools in Dyeratu, Chikwawa"
             label="Penda High Schools learners"
-            ratio="4/5"
+            ratio="16/10"
             width={1200}
-            height={1500}
+            height={750}
             loading="eager"
             fetchpriority="high"
           />
+        </div>
+
+        <div class="hero__panel">
+          <p class="hero__panel-title">At a glance</p>
+          <dl class="hero__facts">
+            <div>
+              <dt>Levels</dt>
+              <dd>Day care to Form 4</dd>
+            </div>
+            {
+              results.map((result) => (
+                <div>
+                  <dt>{result.label}</dt>
+                  <dd>
+                    {result.value} <span>school-reported</span>
+                  </dd>
+                </div>
+              ))
+            }
+          </dl>
+          <p class="hero__panel-note">
+            Results are reported by the school and are not independently verified.
+          </p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section section--line" aria-labelledby="about-preview-title">
+  <section class="section" aria-labelledby="about-preview-title">
     <div class="container split">
       <div class="split__media">
         <Photo
           src="/images/about.jpg"
           alt="A learning moment at Penda High Schools"
           label="Life at Penda High Schools"
-          ratio="4/5"
+          ratio="4/3"
           width={1200}
-          height={1500}
+          height={900}
         />
       </div>
       <div class="split__body">
@@ -98,7 +107,7 @@ const primaryPhone = site.contact.managingDirector[0];
     </div>
   </section>
 
-  <section class="section section--cream" aria-labelledby="academics-preview-title">
+  <section class="section section--sand" aria-labelledby="academics-preview-title">
     <div class="container">
       <SectionHeading
         eyebrow="Academics"
@@ -107,13 +116,17 @@ const primaryPhone = site.contact.managingDirector[0];
         linkHref="/academics/"
         linkLabel="Explore academics"
       />
-      <ol class="level-grid">
+      <ol class="level-list">
         {
           levels.map((level, index) => (
-            <li class="level-item">
-              <span class="level-item__num">{String(index + 1).padStart(2, '0')}</span>
-              <h3>{level.title}</h3>
-              <p>{level.summary}</p>
+            <li class="level-row">
+              <span class="level-row__num" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <div class="level-row__body">
+                <h3>{level.title}</h3>
+                <p>{level.summary}</p>
+              </div>
             </li>
           ))
         }
@@ -121,13 +134,13 @@ const primaryPhone = site.contact.managingDirector[0];
     </div>
   </section>
 
-  <section class="results-band" aria-labelledby="results-preview-title">
-    <div class="container results-band__grid">
-      <div class="results-band__intro">
-        <p class="eyebrow eyebrow--gold">Results</p>
+  <section class="stat-band" aria-labelledby="results-preview-title">
+    <div class="container stat-band__grid">
+      <div class="stat-band__intro">
+        <p class="eyebrow">Results</p>
         <h2 id="results-preview-title">Results reported by the school.</h2>
-        <p>{resultsNote}</p>
-        <a class="btn btn--ghost-light" href="/results/">View results</a>
+        <p class="stat-band__text">{resultsNote}</p>
+        <a class="btn btn--primary" href="/results/">View results <span aria-hidden="true">→</span></a>
       </div>
       {
         results.map((result) => (
@@ -141,7 +154,7 @@ const primaryPhone = site.contact.managingDirector[0];
     </div>
   </section>
 
-  <section class="section" aria-labelledby="updates-preview-title">
+  <section class="section section--sand" aria-labelledby="updates-preview-title">
     <div class="container">
       <SectionHeading
         eyebrow="School Updates"
@@ -156,7 +169,7 @@ const primaryPhone = site.contact.managingDirector[0];
     </div>
   </section>
 
-  <section class="section section--line" aria-labelledby="contact-preview-title">
+  <section class="section" aria-labelledby="contact-preview-title">
     <div class="container">
       <SectionHeading
         eyebrow="Contact"

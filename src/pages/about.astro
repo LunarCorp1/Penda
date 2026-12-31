@@ -10,9 +10,11 @@ import { levels } from '../data/academics';
   description="Learn about Penda High Schools in Dyeratu, Chikwawa, Malawi: a school for day care, nursery, primary and secondary education from Form 1 to Form 4."
 >
   <header class="page-header">
-    <div class="container">
-      <p class="eyebrow">About Us</p>
-      <h1>A school in Dyeratu, Chikwawa, for every stage of a child’s education.</h1>
+    <div class="container page-header__inner">
+      <div class="page-header__title">
+        <p class="eyebrow">About Us</p>
+        <h1>A school in Dyeratu, Chikwawa, for every stage of a child’s education.</h1>
+      </div>
       <p class="lead">
         Penda High Schools brings early years care, primary education and secondary education
         together, so families can keep their children with the same school as they grow.
@@ -27,9 +29,9 @@ import { levels } from '../data/academics';
           src="/images/about.jpg"
           alt="Learners at Penda High Schools"
           label="Learners at Penda High Schools"
-          ratio="4/5"
+          ratio="4/3"
           width={1200}
-          height={1500}
+          height={900}
         />
       </div>
       <div class="split__body">
@@ -49,7 +51,7 @@ import { levels } from '../data/academics';
     </div>
   </section>
 
-  <section class="section section--cream" aria-labelledby="stages-title">
+  <section class="section section--sand" aria-labelledby="stages-title">
     <div class="container">
       <div class="section-head">
         <div>
@@ -60,13 +62,17 @@ import { levels } from '../data/academics';
           Explore academics <span aria-hidden="true">→</span>
         </a>
       </div>
-      <ol class="level-grid">
+      <ol class="level-list">
         {
           levels.map((level, index) => (
-            <li class="level-item">
-              <span class="level-item__num">{String(index + 1).padStart(2, '0')}</span>
-              <h3>{level.title}</h3>
-              <p>{level.summary}</p>
+            <li class="level-row">
+              <span class="level-row__num" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <div class="level-row__body">
+                <h3>{level.title}</h3>
+                <p>{level.summary}</p>
+              </div>
             </li>
           ))
         }
@@ -75,26 +81,26 @@ import { levels } from '../data/academics';
   </section>
 
   <section class="section" aria-labelledby="commitment-title">
-    <div class="container">
-      <div class="article">
+    <div class="container statement">
+      <div class="statement__head">
         <p class="eyebrow">Our commitment</p>
         <h2 id="commitment-title">A caring environment and a strong foundation.</h2>
-        <p class="article__lead">
+      </div>
+      <div class="statement__body">
+        <p class="statement__lead">
           Penda High Schools is committed to education. Our aim is to give every learner a caring
           and positive environment in which to learn and grow.
         </p>
-        <div class="article__body">
-          <p>
-            In the early years, we help children settle, make friends and enjoy learning for the
-            first time. In primary education, we build strong foundations in reading, writing and
-            numeracy. In secondary education, we support students from Form 1 to Form 4 as they
-            prepare for their national examinations.
-          </p>
-          <p>
-            Parents and guardians are an important part of school life at Penda. We welcome
-            enquiries from families in Dyeratu, Chikwawa and beyond.
-          </p>
-        </div>
+        <p>
+          In the early years, we help children settle, make friends and enjoy learning for the
+          first time. In primary education, we build strong foundations in reading, writing and
+          numeracy. In secondary education, we support students from Form 1 to Form 4 as they
+          prepare for their national examinations.
+        </p>
+        <p>
+          Parents and guardians are an important part of school life at Penda. We welcome
+          enquiries from families in Dyeratu, Chikwawa and beyond.
+        </p>
       </div>
     </div>
   </section>
