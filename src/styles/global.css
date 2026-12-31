@@ -462,11 +462,11 @@ p:last-child {
 }
 
 .rail__brand {
-  display: inline-flex;
-  padding-bottom: 1.5rem;
-  border-bottom: 1px solid rgba(250, 248, 242, 0.16);
+  display: block;
+  align-self: stretch;
+  padding: 0;
   text-decoration: none;
-  align-self: flex-start;
+  border-radius: var(--radius);
 }
 
 .rail__label {
@@ -646,11 +646,28 @@ p:last-child {
 }
 
 .logo-img--light {
-  height: 54px;
-  padding: 6px 10px;
+  height: 50px;
+  padding: 7px 11px;
   box-sizing: content-box;
   background: var(--bg);
   border-radius: var(--radius);
+}
+
+/* Rail logo: a full-width cream masthead with a gold base line */
+
+.rail__brand .logo-img--light {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  padding: 14px 16px;
+  border-bottom: 3px solid var(--gold);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+}
+
+.site-footer__brand .logo-img--light {
+  height: 56px;
+  padding: 10px 14px;
 }
 
 /* ---------- Mobile bar + drawer ---------- */
@@ -673,9 +690,10 @@ p:last-child {
 }
 
 .mobile-bar .logo-img {
-  height: 42px;
+  height: 40px;
   max-width: 170px;
-  padding: 4px 7px;
+  padding: 5px 9px;
+  border-bottom: 2px solid var(--gold);
 }
 
 .mobile-bar .wordmark__mark {

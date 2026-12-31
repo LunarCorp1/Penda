@@ -21,7 +21,7 @@ Requires Node.js 22 or newer.
 
 ```
 public/
-  favicon.svg               Temporary monogram icon (replace with the official logo)
+  favicon.png               Browser tab icon made from the official logo mark
   robots.txt
   images/                   Official logo and school photographs (see images/README.md)
 src/
@@ -73,6 +73,8 @@ All school content lives in `src/data/`. Edit the files and rebuild.
 - **Academics** — `src/data/academics.ts`. Do not add subjects, programmes or
   qualifications unless the school has confirmed them.
 - **Contact details** — `src/data/site.ts`.
+- **Logo** — `public/images/logo.png` (transparent background, trimmed).
+  The browser tab icon is `public/favicon.png`.
 
 ### Brand colours
 
@@ -98,8 +100,6 @@ still need to come from the school:
   `public/images/updates/`.
 - **Official social media accounts** — no footer social links are shown because
   no official accounts were supplied.
-- **Favicon** — `public/favicon.svg` is still a temporary monogram. Replace it
-  with an icon made from the official logo.
 - **Production domain** — set `PUBLIC_SITE_URL` at build time to enable
   canonical links and Open Graph URLs.
 

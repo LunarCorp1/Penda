@@ -7,7 +7,7 @@ The website shows them on the pages listed below.
 
 | File | Used on | Notes |
 | --- | --- | --- |
-| `logo.png` | Header, mobile bar, menu and footer | Official Penda logo with a transparent background. Shown on a cream plaque on dark surfaces. |
+| `logo.png` | Header, mobile bar, menu and footer | Official Penda logo with a transparent background and trimmed margins. Shown on a cream plaque on dark surfaces. The browser tab icon is `public/favicon.png`. |
 | `hero.jpg` | Home hero | Portrait photo of secondary learners. |
 | `about.jpg` | Home (About Penda band) | Learners in graduation gowns with certificates. |
 | `students.jpg` | About Us | Group of learners in school uniform. |
