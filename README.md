@@ -181,11 +181,14 @@ To publish a new build:
 
 ```bash
 PUBLIC_SITE_URL=https://penda.lunarcorp.site npm run build
+npx wrangler deploy --config wrangler.jsonc   # custom domain worker (penda.lunarcorp.site)
 ```
 
-Then deploy `deploy.json` to the Sites site (preview first, then production).
-The custom domain `penda.lunarcorp.site` is attached to the Sites site through
-Cloudflare.
+Then deploy `deploy.json` to the Sites site (preview first, then production) to
+keep `penda-high-schools-dhbpvx.freebuff.site` in sync. The custom domain
+`penda.lunarcorp.site` is served by the `penda-high-schools` Cloudflare Worker
+in the owner's account (`wrangler.jsonc`). `wrangler.jsonc` must stay in sync
+with `site-worker.mjs` and `dist/`.
 
 The build output is also a plain static `dist/` folder that can be deployed to
 any static host (Netlify, Cloudflare Pages, GitHub Pages, or a normal web

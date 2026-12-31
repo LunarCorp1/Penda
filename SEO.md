@@ -23,8 +23,13 @@ access, and the integrity rules for future content.
 
 ## 2. Cloudflare changes the owner must make
 
-The live site sits behind Cloudflare. Cloudflare currently adds a managed block
-to `robots.txt` before the site's own rules. That block:
+The live site sits behind Cloudflare. The `wrangler` login on this computer can
+deploy the Worker (`wrangler deploy`), but its login does not have permission to
+change zone settings (Bot Fight Mode, WAF, managed robots.txt). Those changes
+need the owner in the Cloudflare dashboard.
+
+Cloudflare currently adds a managed block to `robots.txt` before the site's own
+rules. That block:
 
 - disallows `Google-Extended`, `GPTBot`, `ClaudeBot`, `CCBot`, `Applebot-Extended`,
   `Bytespider`, `meta-externalagent` and other AI/training crawlers;
